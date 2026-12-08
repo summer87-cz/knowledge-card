@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="card.css">
+<title>版式片段库</title>
+<style>
+  /* 本文件是「样式预览页」，不是导出页。覆盖 card.css 的固定画布 */
+  body { width:auto; height:auto; overflow:visible; display:block; padding:26px 30px 60px; background:#f4f2ee; }
+  .sec { max-width:740px; margin:0 auto 26px; }
+  .sec > h3 { font-size:15px; color:#1f2a44; margin:0 0 4px; letter-spacing:.5px; }
+  .sec > .use { font-size:12px; color:#7b8290; margin-bottom:9px; line-height:1.6; }
+  .sec > .use code { background:#e8e4dc; padding:1px 5px; border-radius:3px; font-size:11.5px; color:#40506b; }
+  .sec .card { box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .topbar { max-width:740px; margin:0 auto 24px; border-bottom:2px solid #1f2a44; padding-bottom:10px; }
+  .topbar h1 { font-size:22px; }
+  .topbar p { font-size:12.5px; color:#6b7280; margin-top:5px; line-height:1.6; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>知识卡版式片段库</h1>
+  <p>每一块都可以直接复制进 template.html 的 <code>&lt;div class="cards"&gt;</code> 里。
+     配色靠给 .card 加 class 切换：不加 = 深墨蓝，<code>.red</code> = 核心/易错，<code>.blue</code> = 概念补充。</p>
+</div>
+
+<!-- 1 基础定义卡 -->
+<div class="sec">
+  <h3>1 · 基础定义卡</h3>
+  <div class="use">最常用的一种：定义 + 结论条 + 分点说明。类名 <code>.def</code> <code>.key</code> <code>.li</code></div>
+  <div class="card">
+    <div class="c-h"><div class="no">1</div><h2>卡片标题</h2><div class="tag">小标签</div></div>
+    <div class="def"><b>定义：</b>这里写定义正文，关键词用 <b>加粗</b> 标出。</div>
+    <div class="gap8"></div>
+    <div class="key">
+      <span class="lab">核 心 结 论</span>
+      结论写在浅金色框里，最重要的那句话放这里。
+    </div>
+    <div class="gap8"></div>
+    <div class="li">分点说明一，自动带圆点。</div>
+    <div class="li">分点说明二，公式用 <span class="fml">a² + b² = c²</span> 包起来。</div>
+  </div>
+</div>
+
+<!-- 2 定理配图 -->
+<div class="sec">
+  <h3>2 · 定理 + 右侧配图</h3>
+  <div class="use">左文右图两栏。类名 <code>.thm</code> <code>.thm-t</code> <code>.fig</code>。图形用内联 SVG 手写。</div>
+  <div class="card red">
+    <div class="c-h"><div class="no">2</div><h2>垂径定理</h2><div class="tag">核心</div></div>
+    <div class="thm">
+      <div class="thm-t">
+        <div class="key"><span class="lab">定 理</span>垂直于弦的直径平分这条弦，并且平分弦所对的<strong>两条弧</strong>。</div>
+        <div class="gap8"></div>
+        <div class="def center"><span class="fml" style="font-size:15px">⇒ AE = EB，弧 AC = 弧 BC</span></div>
+        <div class="li" style="font-size:13.2px">条件是"直径"且"垂直于弦"，缺一不可。</div>
+      </div>
+      <div class="fig">
+        <svg viewBox="0 0 150 150" width="140" height="140">
+          <circle cx="75" cy="75" r="58" fill="none" stroke="#1f2a44" stroke-width="1.5"/>
+          <line x1="75" y1="17" x2="75" y2="133" stroke="#2b5f8a" stroke-width="1.7"/>
+          <line x1="20.6" y1="95" x2="129.4" y2="95" stroke="#b4342a" stroke-width="1.7"/>
+          <line x1="75" y1="75" x2="20.6" y2="95" stroke="#9aa0ab" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <path d="M 75 88 L 82 88 L 82 95" fill="none" stroke="#b4342a" stroke-width="1.2"/>
+          <circle cx="75" cy="75" r="2.2" fill="#1f2a44"/>
+          <circle cx="75" cy="95" r="2.2" fill="#b4342a"/>
+          <text x="75" y="12" font-size="11.5" fill="#1f2a44" text-anchor="middle" font-family="Cambria Math,serif" font-style="italic">C</text>
+          <text x="75" y="147" font-size="11.5" fill="#1f2a44" text-anchor="middle" font-family="Cambria Math,serif" font-style="italic">D</text>
+          <text x="13" y="99" font-size="11.5" fill="#1f2a44" text-anchor="middle" font-family="Cambria Math,serif" font-style="italic">A</text>
+          <text x="137" y="99" font-size="11.5" fill="#1f2a44" text-anchor="middle" font-family="Cambria Math,serif" font-style="italic">B</text>
+          <text x="81" y="110" font-size="11.5" fill="#b4342a" text-anchor="middle" font-family="Cambria Math,serif" font-style="italic">E</text>
+          <text x="67" y="71" font-size="11.5" fill="#1f2a44" text-anchor="middle" font-family="Cambria Math,serif" font-style="italic">O</text>
+        </svg>
+        <div class="cap">CD ⊥ AB 于 E</div>
+      </div>
+    </div>
+    <div class="warn"><i>⚠ 前提</i><span>"同圆或等圆"不能省。</span></div>
+  </div>
+</div>
+
+<!-- 3 对比表格 -->
+<div class="sec">
+  <h3>3 · 对比表格</h3>
+  <div class="use">三到四列。列宽必须显式给，否则长内容会断行。类名 <code>.tbl</code></div>
+  <div class="card blue">
+    <div class="c-h"><div class="no">3</div><h2>外心与内心</h2><div class="tag">易混</div></div>
+    <table class="tbl">
+      <tr><th style="width:17%">对比项</th><th style="width:42%">外心</th><th>内心</th></tr>
+      <tr><td><b>怎么找</b></td><td>三条边<b>垂直平分线</b>的交点</td><td>三条<b>角平分线</b>的交点</td></tr>
+      <tr><td><b>到谁等距</b></td><td>到三个<b>顶点</b>等距</td><td>到三条<b>边</b>等距</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- 4 并排小图 -->
+<div class="sec">
+  <h3>4 · 并排小图</h3>
+  <div class="use">并列概念用三格并排。类名 <code>.figs</code> <code>.figbox</code></div>
+  <div class="card">
+    <div class="c-h"><div class="no">4</div><h2>三种位置关系</h2><div class="tag">并列</div></div>
+    <div class="figs">
+      <div class="figbox">
+        <svg viewBox="0 0 110 104" width="120" height="113">
+          <circle cx="55" cy="46" r="30" fill="none" stroke="#1f2a44" stroke-width="1.7"/>
+          <line x1="6" y1="64" x2="104" y2="64" stroke="#b4342a" stroke-width="1.8"/>
+          <circle cx="31" cy="64" r="2.4" fill="#b4342a"/>
+          <circle cx="79" cy="64" r="2.4" fill="#b4342a"/>
+        </svg>
+        <div class="cap"><b>相交</b>　d &lt; r</div>
+      </div>
+      <div class="figbox">
+        <svg viewBox="0 0 110 104" width="120" height="113">
+          <circle cx="55" cy="46" r="30" fill="none" stroke="#1f2a44" stroke-width="1.7"/>
+          <line x1="6" y1="76" x2="104" y2="76" stroke="#b4342a" stroke-width="1.8"/>
+          <circle cx="55" cy="76" r="2.8" fill="#b4342a"/>
+        </svg>
+        <div class="cap"><b>相切</b>　d = r</div>
+      </div>
+      <div class="figbox">
+        <svg viewBox="0 0 110 104" width="120" height="113">
+          <circle cx="55" cy="46" r="30" fill="none" stroke="#1f2a44" stroke-width="1.7"/>
+          <line x1="6" y1="92" x2="104" y2="92" stroke="#b4342a" stroke-width="1.8"/>
+        </svg>
+        <div class="cap"><b>相离</b>　d &gt; r</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 编号推论 -->
+<div class="sec">
+  <h3>5 · 编号推论列表</h3>
+  <div class="use">每条带红色圆序号 + 灰色提示行。类名 <code>.cor</code> <code>.cno</code> <code>.hint</code></div>
+  <div class="card red">
+    <div class="c-h"><div class="no">5</div><h2>三个推论</h2><div class="tag">必背</div></div>
+    <div class="cor">
+      <div class="cno">1</div>
+      <div>
+        <p><b>同弧或等弧</b>所对的圆周角相等。</p>
+        <span class="hint">求角最常用的一条。</span>
+      </div>
+    </div>
+    <div class="cor">
+      <div class="cno">2</div>
+      <div>
+        <p><b>半圆（或直径）</b>所对的圆周角是<b>直角</b>。</p>
+        <span class="hint">见直径得 90°，见 90° 得直径。</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6 模型网格 -->
+<div class="sec">
+  <h3>6 · 两列模型网格</h3>
+  <div class="use">并列技巧或做题反射。整行占满用 <code>style="flex:0 0 100%"</code>。类名 <code>.grid2</code> <code>.mdl</code></div>
+  <div class="card">
+    <div class="c-h"><div class="no">6</div><h2>做题反射</h2><div class="tag">辅助线</div></div>
+    <div class="grid2">
+      <div class="mdl"><b>见直径 → 想 90°</b><br>连出圆周角，接直角三角形</div>
+      <div class="mdl"><b>见同弧 → 找等角</b><br>证相似、求角的第一入口</div>
+      <div class="mdl" style="flex:0 0 100%"><b>求圆心角先判劣弧/优弧</b>：同一圆周角可能对应大小两个圆心角</div>
+    </div>
+  </div>
+</div>
+
+<!-- 7 互推链 -->
+<div class="sec">
+  <h3>7 · 互推链</h3>
+  <div class="use">三到五个方框用符号连接。类名 <code>.chain</code> <code>.chip</code> <code>.arrow</code></div>
+  <div class="card blue">
+    <div class="c-h"><div class="no">7</div><h2>知一推二</h2><div class="tag">速用</div></div>
+    <div class="chain">
+      <div class="chip">圆心角相等</div><div class="arrow">⇔</div>
+      <div class="chip">所对的弧相等</div><div class="arrow">⇔</div>
+      <div class="chip">所对的弦相等</div>
+    </div>
+  </div>
+</div>
+
+<!-- 8 双栏对比 -->
+<div class="sec">
+  <h3>8 · 双栏对比小块</h3>
+  <div class="use">两个概念并排解释。类名 <code>.cmp</code></div>
+  <div class="card">
+    <div class="c-h"><div class="no">8</div><h2>圆心角与圆周角</h2><div class="tag">区分</div></div>
+    <div class="cmp">
+      <div><h4>圆心角</h4><p>顶点在<b>圆心</b>，两边是半径</p></div>
+      <div><h4>圆周角</h4><p>顶点在<b>圆上</b>，两边是弦</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 9 易错清单 -->
+<div class="sec">
+  <h3>9 · 易错清单</h3>
+  <div class="use">固定放每页最后一张，按出错频率排序。类名 <code>.err</code> <code>.eno</code></div>
+  <div class="card red">
+    <div class="c-h"><div class="no">✕</div><h2>易错清单</h2><div class="tag">考前过一遍</div></div>
+    <div class="err"><div class="eno">1</div><div>用定理时<b>漏写"同圆或等圆"</b>，条件不成立。</div></div>
+    <div class="err"><div class="eno">2</div><div>把<b>切线长</b>与<b>切线</b>当成同一个概念。</div></div>
+    <div class="err"><div class="eno">3</div><div>由"弦相等"推"弧相等"时<b>忽略优弧/劣弧</b>，导致漏解。</div></div>
+  </div>
+</div>
+
+</body>
+</html>

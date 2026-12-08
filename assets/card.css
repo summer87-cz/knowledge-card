@@ -1,0 +1,121 @@
+/* ===== 知识卡统一版式 · 青岛版九上 第4章 圆的再认识 ===== */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width:794px; height:1123px; overflow:hidden;
+  font-family:"Microsoft YaHei","微软雅黑",sans-serif;
+  background:#fff; color:#1f2a44;
+  padding:34px 44px 26px 44px;
+  display:flex; flex-direction:column;
+}
+
+/* 页眉 */
+.hd { border-bottom:2.5px solid #1f2a44; padding-bottom:9px; margin-bottom:15px;
+      display:flex; align-items:flex-end; justify-content:space-between; }
+.hd-l .kicker { font-size:12px; letter-spacing:3px; color:#8a7f6d; margin-bottom:5px; font-weight:700; }
+.hd-l h1 { font-size:29px; letter-spacing:1px; line-height:1.12; }
+.hd-l h1 em { font-style:normal; color:#b4342a;
+              font-family:"Cambria Math","Times New Roman",serif; font-size:32px; }
+.hd-r { text-align:right; font-size:11px; color:#6b7280; line-height:1.6; padding-bottom:2px; }
+.hd-r b { color:#1f2a44; font-size:12px; }
+
+/* 卡片容器 */
+.cards { display:flex; flex-direction:column; gap:13px; }
+.card { border:1.2px solid #d8d3c8; border-left:5px solid #1f2a44;
+        border-radius:7px; padding:14px 17px 15px 17px; background:#fff; }
+.card.red { border-left-color:#b4342a; }
+.card.blue { border-left-color:#2b5f8a; }
+.c-h { display:flex; align-items:center; gap:9px; margin-bottom:8px; }
+.no { width:25px; height:25px; flex:0 0 25px; border-radius:6px; background:#1f2a44; color:#fff;
+      font-size:13.5px; font-weight:700; display:flex; align-items:center; justify-content:center;
+      font-family:"Cambria Math",serif; }
+.red .no { background:#b4342a; } .blue .no { background:#2b5f8a; }
+.c-h h2 { font-size:18px; letter-spacing:.5px; }
+.c-h .tag { margin-left:auto; font-size:10.5px; color:#8a7f6d; border:1px solid #ddd8cc;
+            border-radius:20px; padding:2px 8px; white-space:nowrap; }
+
+/* 正文 */
+.def { font-size:14px; line-height:1.74; }
+.def b { color:#b4342a; }
+.li { font-size:13.7px; line-height:1.7; padding-left:14px; position:relative; }
+.li::before { content:""; position:absolute; left:2px; top:7.5px; width:5px; height:5px;
+              border-radius:50%; background:#b4342a; }
+.gap6 { height:6px; } .gap8 { height:8px; }
+
+/* 核心结论条 */
+.key { background:#faf6ea; border:1px solid #e6dcc0; border-radius:6px;
+       padding:9px 13px; font-size:15px; line-height:1.6; }
+.key .lab { font-size:10.5px; color:#9a8248; letter-spacing:1.5px; font-weight:700;
+            display:block; margin-bottom:3px; }
+.key strong { color:#b4342a; }
+.fml { font-family:"Cambria Math","Times New Roman",serif; font-size:18px; }
+.center { text-align:center; }
+
+/* 互推链 */
+.chain { display:flex; align-items:center; justify-content:center; gap:0; margin:8px 0 7px; }
+.chip { border:1.4px solid #1f2a44; border-radius:6px; padding:6px 12px; font-size:14px;
+        font-weight:700; background:#f7f9fc; }
+.arrow { width:32px; text-align:center; font-size:15px; color:#b4342a;
+         font-family:"Cambria Math",serif; }
+
+/* 双栏对比 */
+.cmp { display:flex; gap:11px; margin-top:7px; }
+.cmp > div { flex:1; border:1px solid #e2ddd2; border-radius:6px; padding:7px 11px; }
+.cmp h4 { font-size:12.5px; color:#2b5f8a; margin-bottom:3px; letter-spacing:.5px; }
+.cmp p { font-size:13px; line-height:1.55; color:#3b4252; }
+
+/* 表格 */
+.tbl { width:100%; border-collapse:collapse; font-size:13px; margin-top:5px; }
+.tbl th { background:#eef2f7; color:#1f2a44; font-weight:700; padding:6px 9px;
+          border:1px solid #d5dde6; font-size:12.5px; text-align:left; }
+.tbl td { padding:6px 9px; border:1px solid #e3e7ec; line-height:1.55; vertical-align:top; }
+.tbl tr:nth-child(even) td { background:#fbfcfd; }
+.tbl .s { font-family:"Cambria Math","Times New Roman",serif; font-size:13.5px; }
+
+/* 定理 + 配图 */
+.thm { display:flex; gap:13px; align-items:flex-start; }
+.thm-t { flex:1; }
+.fig { flex:0 0 176px; text-align:center; }
+.fig svg { display:block; margin:0 auto; }
+.fig.wide { flex:0 0 220px; }
+.fig .cap { font-size:10px; color:#7b8290; margin-top:1px; letter-spacing:.3px; }
+
+/* 警示条 */
+.warn { display:flex; gap:7px; align-items:flex-start; font-size:12.6px; color:#8a2b22;
+        background:#fdf3f1; border-left:3px solid #b4342a; padding:6px 10px;
+        border-radius:0 5px 5px 0; margin-top:7px; line-height:1.5; }
+.warn i { font-style:normal; font-weight:700; flex:0 0 auto; white-space:nowrap; }
+
+/* 推论列表 */
+.cor { display:flex; gap:9px; align-items:flex-start; margin-bottom:8px; }
+.cor:last-child { margin-bottom:0; }
+.cno { flex:0 0 21px; height:21px; border-radius:50%; background:#b4342a; color:#fff;
+       font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center;
+       margin-top:1px; }
+.cor p { font-size:14.2px; line-height:1.62; }
+.cor p b { color:#b4342a; }
+.cor .hint { display:block; font-size:11.8px; color:#7b8290; margin-top:1px; line-height:1.5; }
+
+/* 并排图组 */
+.figs { display:flex; gap:12px; margin-top:6px; }
+.figbox { flex:1; border:1px solid #e6e1d6; border-radius:6px; padding:6px 4px 7px;
+          text-align:center; background:#fcfcfb; }
+.figbox .cap { font-size:11.5px; color:#5b6270; line-height:1.5; margin-top:2px; }
+.figbox .cap b { color:#b4342a; }
+
+/* 模型网格 */
+.grid2 { display:flex; flex-wrap:wrap; gap:7px; }
+.mdl { flex:0 0 calc(50% - 3.5px); border:1px solid #e6e1d6; border-radius:6px;
+       padding:7px 10px; font-size:12.8px; line-height:1.45; background:#fcfcfb; }
+.mdl b { color:#2b5f8a; }
+
+/* 易错清单 */
+.err { display:flex; gap:8px; align-items:flex-start; font-size:13.2px; line-height:1.55;
+       padding:5px 0; border-bottom:1px dashed #eee9dd; }
+.err:last-child { border-bottom:none; padding-bottom:0; }
+.eno { flex:0 0 18px; height:18px; border-radius:4px; background:#8a2b22; color:#fff; font-size:11px;
+       font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+.err b { color:#8a2b22; }
+
+/* 页脚 */
+.ft { margin-top:auto; padding-top:8px; border-top:1px solid #e5e0d5;
+      display:flex; justify-content:space-between; font-size:10px; color:#9aa0ab; letter-spacing:.5px; }
