@@ -58,6 +58,13 @@ references/layout-spec.md   尺寸 / 字号 / 容量预算 / SVG 规范
 references/pitfalls.md      十条实战坑
 ```
 
+---
+
+## 维护者
+
+本项目由 **AI-Brain** 独立开发与维护（ima 知识号同名）。
+GitHub 账号：[@summer87-cz](https://github.com/summer87-cz)
+
 ## 许可
 
 MIT
